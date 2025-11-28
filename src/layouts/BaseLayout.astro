@@ -1,0 +1,42 @@
+---
+import { DEFAULT_LOCALE, translations, type Locale } from "@/lib/i18n/messages";
+
+import "../styles/global.css";
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const cookieLocale = Astro.cookies.get("lang")?.value as Locale | undefined;
+const locale: Locale =
+  cookieLocale && ["pl", "en"].includes(cookieLocale)
+    ? cookieLocale
+    : DEFAULT_LOCALE;
+const {
+  title = translations[locale].meta.title,
+  description = translations[locale].meta.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Geist+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-light-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+  </head>
+  <body class="font-sans antialiased bg-background text-foreground">
+    <slot />
+  </body>
+</html>

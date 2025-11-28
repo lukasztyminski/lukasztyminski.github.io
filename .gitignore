@@ -1,0 +1,12 @@
+# dependencies
+node_modules
+
+# build output
+dist
+
+# astro cache
+.astro
+
+# local env files
+.env
+.env.*.local

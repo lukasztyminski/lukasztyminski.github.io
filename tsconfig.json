@@ -1,0 +1,24 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "allowJs": true,
+    "baseUrl": ".",
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./*"]
+    },
+    "target": "ES2020"
+  },
+  "include": [
+    "src",
+    "components",
+    "hooks",
+    "lib",
+    "styles",
+    "astro.config.mjs"
+  ],
+  "exclude": ["node_modules"]
+}
