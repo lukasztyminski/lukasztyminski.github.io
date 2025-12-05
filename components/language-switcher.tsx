@@ -1,7 +1,7 @@
-import { locales, useI18n } from "@/lib/i18n"
+import { locales, useI18n } from "@/lib/i18n";
 
 export function LanguageSwitcher() {
-  const { locale, setLocale } = useI18n()
+  const { locale, setLocale } = useI18n();
 
   return (
     <div className="flex items-center gap-1 rounded-full bg-secondary/50 border border-border/60 px-1 py-0.5">
@@ -21,5 +21,5 @@ export function LanguageSwitcher() {
         </button>
       ))}
     </div>
-  )
+  );
 }

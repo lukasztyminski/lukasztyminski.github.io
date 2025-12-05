@@ -1,16 +1,16 @@
-"use client"
+"use client";
 
-import { Menu, X } from "lucide-react"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { GithubIcon, LinkedInIcon } from "@/components/custom-icons"
-import { useI18n } from "@/lib/i18n"
-import { LanguageSwitcher } from "@/components/language-switcher"
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { GithubIcon, LinkedInIcon } from "@/components/custom-icons";
+import { useI18n } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { messages } = useI18n()
-  const navItems = messages.nav.links
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { messages } = useI18n();
+  const navItems = messages.nav.links;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
@@ -21,7 +21,9 @@ export function Header() {
             <div className="h-8 w-8 rounded-lg bg-linear-to-br from-purple-500 to-pink-500 flex items-center justify-center">
               <span className="text-sm font-bold text-white">T</span>
             </div>
-            <span className="font-semibold text-foreground hidden sm:block">Łukasz Tymiński</span>
+            <span className="font-semibold text-foreground hidden sm:block">
+              Łukasz Tymiński
+            </span>
           </a>
 
           {/* Desktop Navigation */}
@@ -73,7 +75,11 @@ export function Header() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
             </button>
           </div>
         </div>
@@ -95,5 +101,5 @@ export function Header() {
         )}
       </div>
     </header>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import { createLucideIcon } from "lucide-react"
+import { createLucideIcon } from "lucide-react";
 
 export const LinkedInIcon = createLucideIcon("linkedin-custom", [
   [
@@ -10,7 +10,7 @@ export const LinkedInIcon = createLucideIcon("linkedin-custom", [
   ],
   ["rect", { width: "4", height: "12", x: "2", y: "9", key: "mk3on5" }],
   ["circle", { cx: "4", cy: "4", r: "2", key: "bt5ra8" }],
-])
+]);
 
 export const GithubIcon = createLucideIcon("github-custom", [
   [
@@ -21,7 +21,7 @@ export const GithubIcon = createLucideIcon("github-custom", [
     },
   ],
   ["path", { d: "M9 18c-4.51 2-5-2-7-2", key: "9comsn" }],
-])
+]);
 
 export const TwitterIcon = createLucideIcon("twitter-custom", [
   [
@@ -31,4 +31,4 @@ export const TwitterIcon = createLucideIcon("twitter-custom", [
       key: "pff0z6",
     },
   ],
-])
+]);

@@ -1,18 +1,24 @@
-import { Badge } from "@/components/ui/badge"
-import { ArrowUpRight } from "lucide-react"
-import { GithubIcon } from "@/components/custom-icons"
-import { useI18n } from "@/lib/i18n"
+import { Badge } from "@/components/ui/badge";
+import { ArrowUpRight } from "lucide-react";
+import { GithubIcon } from "@/components/custom-icons";
+import { useI18n } from "@/lib/i18n";
 
 export function Projects() {
-  const { messages } = useI18n()
-  const projects = messages.projects.items
+  const { messages } = useI18n();
+  const projects = messages.projects.items;
 
   return (
     <section id="projects" className="py-24 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-6">
-        <p className="text-sm font-semibold text-pink-400 mb-4">{messages.projects.label}</p>
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{messages.projects.title}</h2>
-        <p className="text-muted-foreground max-w-2xl mb-12">{messages.projects.description}</p>
+        <p className="text-sm font-semibold text-pink-400 mb-4">
+          {messages.projects.label}
+        </p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          {messages.projects.title}
+        </h2>
+        <p className="text-muted-foreground max-w-2xl mb-12">
+          {messages.projects.description}
+        </p>
 
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project, index) => (
@@ -62,7 +68,9 @@ export function Projects() {
                     </a>
                   </div>
                 </div>
-                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{project.description}</p>
+                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                  {project.description}
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <Badge
@@ -92,5 +100,5 @@ export function Projects() {
         </div>
       </div>
     </section>
-  )
+  );
 }

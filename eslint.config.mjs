@@ -1,12 +1,12 @@
-import js from "@eslint/js"
-import astroPlugin from "eslint-plugin-astro"
-import jsxA11y from "eslint-plugin-jsx-a11y"
-import reactPlugin from "eslint-plugin-react"
-import reactHooks from "eslint-plugin-react-hooks"
-import globals from "globals"
-import tseslint from "typescript-eslint"
+import js from "@eslint/js";
+import astroPlugin from "eslint-plugin-astro";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import reactPlugin from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
+import globals from "globals";
+import tseslint from "typescript-eslint";
 
-const astroRecommended = astroPlugin.configs["flat/recommended"]
+const astroRecommended = astroPlugin.configs["flat/recommended"];
 
 export default tseslint.config(
   {
@@ -53,5 +53,5 @@ export default tseslint.config(
       ...jsxA11y.configs.recommended.rules,
       "react/react-in-jsx-scope": "off",
     },
-  }
-)
+  },
+);

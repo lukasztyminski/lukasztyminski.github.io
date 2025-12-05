@@ -1,24 +1,25 @@
-import { Button } from "@/components/ui/button"
-import { useI18n } from "@/lib/i18n"
+import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n";
 
 export function Hero() {
-  const { messages } = useI18n()
-  const hero = messages.hero
+  const { messages } = useI18n();
+  const hero = messages.hero;
 
   return (
     <section className="relative py-24 md:py-32 lg:py-40">
       <div className="mx-auto max-w-7xl px-6 text-center">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-3 rounded-full bg-secondary/80 border border-border px-3 py-1.5 text-sm mb-8">
-          <div className="h-40 w-40 rounded-full overflow-hidden border border-border/70">
+        <div className="mb-8 flex justify-center">
+          <div className="relative">
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 blur-sm opacity-75" />
             <img
+              width={120}
+              height={120}
               src="/avatar.jpg"
               alt="Łukasz Tymiński picture"
-              className="h-full w-full object-cover"
+              className="relative rounded-full border-2 border-background object-cover aspect-square"
               loading="lazy"
             />
           </div>
-
         </div>
 
         {/* Main Headline */}
@@ -43,9 +44,8 @@ export function Hero() {
           >
             <a href="#projects">{hero.primaryCta}</a>
           </Button>
-
         </div>
       </div>
     </section>
-  )
+  );
 }

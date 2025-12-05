@@ -1,16 +1,22 @@
-import { Badge } from "@/components/ui/badge"
-import { useI18n } from "@/lib/i18n"
+import { Badge } from "@/components/ui/badge";
+import { useI18n } from "@/lib/i18n";
 
 export function Experience() {
-  const { messages } = useI18n()
-  const experiences = messages.experience.items
+  const { messages } = useI18n();
+  const experiences = messages.experience.items;
 
   return (
     <section id="experience" className="py-24 scroll-mt-20 bg-card/30">
       <div className="mx-auto max-w-7xl px-6">
-        <p className="text-sm font-semibold text-pink-400 mb-4">{messages.experience.label}</p>
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{messages.experience.title}</h2>
-        <p className="text-muted-foreground max-w-2xl mb-12">{messages.experience.description}</p>
+        <p className="text-sm font-semibold text-pink-400 mb-4">
+          {messages.experience.label}
+        </p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          {messages.experience.title}
+        </h2>
+        <p className="text-muted-foreground max-w-2xl mb-12">
+          {messages.experience.description}
+        </p>
 
         <div className="relative">
           {/* Timeline line */}
@@ -28,11 +34,17 @@ export function Experience() {
                 {/* Content */}
                 <div
                   className={`pl-8 md:pl-0 ${
-                    index % 2 === 0 ? "md:pr-16 md:text-right" : "md:col-start-2 md:pl-16 md:direction-ltr"
+                    index % 2 === 0
+                      ? "md:pr-16 md:text-right"
+                      : "md:col-start-2 md:pl-16 md:direction-ltr"
                   }`}
                 >
-                  <span className="text-sm font-mono text-primary">{exp.period}</span>
-                  <h3 className="text-xl font-semibold text-foreground mt-1">{exp.title}</h3>
+                  <span className="text-sm font-mono text-primary">
+                    {exp.period}
+                  </span>
+                  <h3 className="text-xl font-semibold text-foreground mt-1">
+                    {exp.title}
+                  </h3>
                   <a
                     href={exp.companyUrl}
                     target="_blank"
@@ -41,10 +53,18 @@ export function Experience() {
                   >
                     {exp.company}
                   </a>
-                  <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{exp.description}</p>
-                  <div className={`flex flex-wrap gap-2 mt-4 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
+                  <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
+                    {exp.description}
+                  </p>
+                  <div
+                    className={`flex flex-wrap gap-2 mt-4 ${index % 2 === 0 ? "md:justify-end" : ""}`}
+                  >
                     {exp.technologies.map((tech) => (
-                      <Badge key={tech} variant="secondary" className="bg-primary/10 text-primary text-xs">
+                      <Badge
+                        key={tech}
+                        variant="secondary"
+                        className="bg-primary/10 text-primary text-xs"
+                      >
                         {tech}
                       </Badge>
                     ))}
@@ -56,5 +76,5 @@ export function Experience() {
         </div>
       </div>
     </section>
-  )
+  );
 }

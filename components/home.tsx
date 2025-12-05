@@ -1,13 +1,13 @@
-import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
-import { TechLogos } from "@/components/tech-logos"
-import { About } from "@/components/about"
-import { Skills } from "@/components/skills"
-import { Projects } from "@/components/projects"
-import { Experience } from "@/components/experience"
-import { Contact } from "@/components/contact"
-import { Footer } from "@/components/footer"
-import { LanguageProvider } from "@/lib/i18n"
+import { Header } from "@/components/header";
+import { Hero } from "@/components/hero";
+import { TechLogos } from "@/components/tech-logos";
+import { About } from "@/components/about";
+import { Skills } from "@/components/skills";
+import { Projects } from "@/components/projects";
+import { Experience } from "@/components/experience";
+import { Contact } from "@/components/contact";
+import { Footer } from "@/components/footer";
+import { LanguageProvider } from "@/lib/i18n";
 
 export function HomePage() {
   return (
@@ -32,5 +32,5 @@ export function HomePage() {
         </div>
       </div>
     </LanguageProvider>
-  )
+  );
 }
