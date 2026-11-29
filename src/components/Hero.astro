@@ -1,0 +1,50 @@
+---
+import { PROFILE } from "@/data/profile";
+import { UI, type Locale } from "@/i18n/ui";
+
+type Props = { lang: Locale };
+const { lang } = Astro.props;
+const t = UI[lang].hero;
+const [first, last] = PROFILE.name.split(" ");
+const chars = (word: string) => [...word];
+---
+
+<header class="hero wrap">
+  <img
+    class="portrait"
+    src="/foto.jpg"
+    width="252"
+    height="241"
+    alt={PROFILE.name}
+    decoding="async"
+    fetchpriority="high"
+  />
+  <h1 class="name" id="name">
+    <span class="sr-only">{PROFILE.name}</span>
+    <span class="line" aria-hidden="true"
+      >{chars(first).map((c) => <span class="ch">{c}</span>)}</span
+    >
+    <span class="line" aria-hidden="true"
+      >{chars(last).map((c) => <span class="ch">{c}</span>)}</span
+    >
+  </h1>
+
+  <div class="hero-foot">
+    <div>
+      <p class="role">{t.role}</p>
+      <p class="lede">{t.lede}</p>
+    </div>
+    <div>
+      <p class="status">{t.status}</p>
+      <div class="actions">
+        <a class="btn primary" href={`mailto:${PROFILE.email}`}>{t.write}</a>
+        <a class="btn ghost" href="#experience">{t.seeExp}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { initNameEffect } from "@/scripts/name-effect";
+  initNameEffect();
+</script>

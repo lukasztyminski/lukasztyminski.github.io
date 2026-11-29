@@ -1,0 +1,42 @@
+---
+import { UI, type Locale } from "@/i18n/ui";
+
+type Props = { lang: Locale };
+const { lang } = Astro.props;
+const t = UI[lang].edu;
+---
+
+<section class="block" id="education" aria-labelledby="h-edu">
+  <div class="wrap block-grid">
+    <h2 id="h-edu">{t.h}</h2>
+    <ul class="edu">
+      <li>
+        <time class="when" datetime="2014/2017">2014–2017</time>
+        <div>
+          <h3>Warszawska Wyższa Szkoła Informatyki</h3>
+          <p>{t.wwsi}</p>
+        </div>
+      </li>
+      <li>
+        <time class="when" datetime="2015/2017">2015–2017</time>
+        <div>
+          <h3>Akademia Bialska im. Jana Pawła II</h3>
+          <p>{t.ab}</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">{t.certT}</span>
+        <div>
+          <h3>EF SET English Certificate</h3>
+          <p>{t.cert}</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">{t.techT}</span>
+        <div>
+          <h3>{t.tech}</h3>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

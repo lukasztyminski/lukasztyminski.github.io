@@ -1,0 +1,70 @@
+---
+import { PROFILE, PROJECTS } from "@/data/profile";
+import { UI, pick, type Locale } from "@/i18n/ui";
+
+type Props = { lang: Locale };
+const { lang } = Astro.props;
+const t = UI[lang].projects;
+---
+
+<section class="block" id="projects" aria-labelledby="h-projects">
+  <div class="wrap">
+    <div class="block-grid exp-head">
+      <h2 id="h-projects">{t.h}</h2>
+      <p class="prose exp-intro">{t.intro}</p>
+    </div>
+
+    <ul class="projects">
+      {
+        PROJECTS.map((p) => (
+          <li class="project">
+            <a
+              class="project-shot"
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <img
+                src={p.image}
+                alt=""
+                width="1200"
+                height="609"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{pick(p.description, lang)}</p>
+              <ul class="job-tags">
+                {p.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              <div class="actions">
+                <a
+                  class="btn ghost"
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.visit}
+                  <span class="sr-only">: {p.title}</span>
+                </a>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a
+      class="more-link"
+      href={PROFILE.links.github}
+      target="_blank"
+      rel="noopener noreferrer">{t.more}</a
+    >
+  </div>
+</section>

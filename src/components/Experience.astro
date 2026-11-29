@@ -1,0 +1,93 @@
+---
+import { JOBS, PROFILE } from "@/data/profile";
+import {
+  UI,
+  fmtDuration,
+  fmtMonth,
+  nowMonths,
+  pick,
+  toMonths,
+  type Locale,
+} from "@/i18n/ui";
+
+type Props = { lang: Locale };
+const { lang } = Astro.props;
+const t = UI[lang].exp;
+
+// Liczone w czasie builda; workflow przebudowuje stronę co miesiąc.
+const now = nowMonths();
+const start = toMonths(PROFILE.careerStart);
+const range = now - start + 1;
+
+const firstYear = Math.floor(start / 12);
+const lastYear = new Date().getFullYear();
+const ticks: number[] = [];
+for (let y = firstYear; y <= lastYear; y += 3) ticks.push(y);
+if (ticks.at(-1) !== lastYear) ticks.push(lastYear);
+
+const jobs = JOBS.map((j) => {
+  const s = toMonths(j.start);
+  const e = j.end ? toMonths(j.end) : now;
+  const dur = e - s + 1;
+  return {
+    ...j,
+    current: !j.end,
+    period: `${fmtMonth(j.start, lang)} – ${j.end ? fmtMonth(j.end, lang) : t.now}`,
+    duration: fmtDuration(dur, lang),
+    left: ((s - start) / range) * 100,
+    width: Math.max((dur / range) * 100, 1.2),
+  };
+});
+---
+
+<section class="block" id="experience" aria-labelledby="h-exp">
+  <div class="wrap">
+    <div class="block-grid exp-head">
+      <h2 id="h-exp">{t.h}</h2>
+      <p class="prose exp-intro">{t.intro}</p>
+    </div>
+
+    <div class="axis" aria-hidden="true">
+      <span></span>
+      <div class="axis-years">{ticks.map((y) => <span>{y}</span>)}</div>
+    </div>
+
+    <ol class="jobs">
+      {
+        jobs.map((j) => (
+          <li class:list={["job", { current: j.current }]}>
+            <div>
+              <h3>
+                {pick(j.role, lang)}
+                {j.current && <span class="badge">{t.badge}</span>}
+              </h3>
+              <p class="job-company">{j.company}</p>
+              <p class="job-meta">
+                {j.period}, {j.duration} · {pick(j.place, lang)}
+              </p>
+              {j.note && <p class="job-meta">{pick(j.note, lang)}</p>}
+              {j.tags && (
+                <ul class="job-tags">
+                  {j.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div class="track" aria-hidden="true">
+              <span class="span" style={`left:${j.left}%;width:${j.width}%`} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <aside class="side" aria-labelledby="h-side">
+      <div>
+        <h3 id="h-side">{t.sideH}</h3>
+        <p>{t.sideP}</p>
+      </div>
+      <a class="btn" href={`mailto:${PROFILE.email}`}>{t.sideCta}</a>
+    </aside>
+  </div>
+</section>

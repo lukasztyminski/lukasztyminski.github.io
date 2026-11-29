@@ -1,0 +1,50 @@
+---
+import { LOCALES, PATHS, UI, type Locale } from "@/i18n/ui";
+
+type Props = { lang: Locale };
+const { lang } = Astro.props;
+const t = UI[lang].nav;
+const links = [
+  { href: "#about", label: t.about },
+  { href: "#experience", label: t.exp },
+  { href: "#projects", label: t.projects },
+  { href: "#stack", label: t.stack },
+  { href: "#contact", label: t.contact },
+];
+---
+
+<nav class="nav" aria-label={t.label}>
+  <div class="wrap">
+    <a href={PATHS[lang]} class="mark">ŁT</a>
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="lang" role="group" aria-label={t.lang}>
+      {
+        LOCALES.map((l) => (
+          <a
+            href={PATHS[l]}
+            hreflang={l}
+            lang={l}
+            aria-current={l === lang ? "page" : undefined}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".nav");
+  const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>

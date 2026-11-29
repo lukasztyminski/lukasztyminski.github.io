@@ -1,42 +1,74 @@
 ---
-import { DEFAULT_LOCALE, translations, type Locale } from "@/lib/i18n/messages";
+import "@/styles/global.css";
+import { LOCALES, PATHS, UI, type Locale } from "@/i18n/ui";
 
-import "../styles/global.css";
-
-type Props = {
-  title?: string;
-  description?: string;
-};
-
-const cookieLocale = Astro.cookies.get("lang")?.value as Locale | undefined;
-const locale: Locale =
-  cookieLocale && ["pl", "en"].includes(cookieLocale)
-    ? cookieLocale
-    : DEFAULT_LOCALE;
-const {
-  title = translations[locale].meta.title,
-  description = translations[locale].meta.description,
-} = Astro.props;
+type Props = { lang: Locale };
+const { lang } = Astro.props;
+const t = UI[lang];
+const site = Astro.site ?? new URL("https://lukasztyminski.github.io");
+const canonical = new URL(PATHS[lang], site).href;
+const ogImage = new URL("/og.png", site).href;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {
+      LOCALES.map((l) => (
+        <link
+          rel="alternate"
+          hreflang={l}
+          href={new URL(PATHS[l], site).href}
+        />
+      ))
+    }
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Geist+Mono&display=swap"
-      rel="stylesheet"
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(PATHS.pl, site).href}
     />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/icon-light-32x32.png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === "pl" ? "pl_PL" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#E9EDE6" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin-ext.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/public-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
-  <body class="font-sans antialiased bg-background text-foreground">
+  <body>
     <slot />
   </body>
 </html>

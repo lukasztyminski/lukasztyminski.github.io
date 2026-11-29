@@ -1,0 +1,26 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout lang="pl">
+  <main class="wrap notfound">
+    <h1>404</h1>
+    <p>Tej strony nie ma. <span lang="en">This page doesn’t exist.</span></p>
+    <p><a class="btn primary" href="/">Strona główna</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-block: clamp(4rem, 12vw, 9rem);
+  }
+  h1 {
+    font: 800 clamp(5rem, 22vw, 14rem) / 0.9 var(--display);
+    letter-spacing: -0.04em;
+    margin: 0 0 1.5rem;
+  }
+  p {
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+  }
+</style>

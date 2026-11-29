@@ -1,0 +1,28 @@
+---
+import { PROFILE } from "@/data/profile";
+import { UI, nowMonths, toMonths, type Locale } from "@/i18n/ui";
+
+type Props = { lang: Locale };
+const { lang } = Astro.props;
+const t = UI[lang].about;
+const years = Math.floor(
+  (nowMonths() - toMonths(PROFILE.careerStart) + 1) / 12,
+);
+---
+
+<section class="block" id="about" aria-labelledby="h-about">
+  <div class="wrap block-grid">
+    <h2 id="h-about">{t.h}</h2>
+    <div>
+      <div class="prose">
+        <p>{t.p1}</p>
+        <p>{t.p2}</p>
+      </div>
+      <ul class="facts">
+        <li><b>{years}+</b><span>{t.years}</span></li>
+        <li><b>C2</b><span>{t.english}</span></li>
+        <li><b>{t.engB}</b><span>{t.eng}</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
