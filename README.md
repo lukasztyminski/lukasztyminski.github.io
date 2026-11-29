@@ -1,27 +1,27 @@
 # lukasztyminski.github.io
 
-Strona o mnie: https://lukasztyminski.github.io (PL) i https://lukasztyminski.github.io/en/ (EN).
+My personal site: https://lukasztyminski.github.io (Polish) and https://lukasztyminski.github.io/en/ (English).
 
-Astro, zero frameworka po stronie klienta. Jedyny JS to efekt na nazwisku w hero i ramka nawigacji przy scrollu.
+Built with Astro and no client-side framework. The only JavaScript is the variable-font effect on the name in the hero and the nav border on scroll.
 
-## Praca lokalnie
+## Local development
 
 ```bash
 pnpm install
 pnpm dev      # http://localhost:3000
-pnpm build    # astro check + build do dist/
+pnpm build    # astro check + build to dist/
 pnpm lint
 ```
 
-## Gdzie co jest
+## Where things live
 
-- `src/data/profile.ts`: kontakt, doświadczenie (`JOBS`), projekty (`PROJECTS`), stack
-- `src/i18n/ui.ts`: wszystkie teksty PL/EN i formatowanie dat
-- `src/components/`: sekcje strony, `Home.astro` składa całość
-- `src/scripts/name-effect.ts`: efekt fontu zmiennego na nazwisku
-- `public/fonts/`: Bricolage Grotesque i Public Sans hostowane lokalnie (SIL OFL 1.1)
+- `src/data/profile.ts`: contact details, experience (`JOBS`), projects (`PROJECTS`), stack
+- `src/i18n/ui.ts`: all PL/EN copy and date formatting
+- `src/components/`: page sections, assembled in `Home.astro`
+- `src/scripts/name-effect.ts`: variable-font effect on the name
+- `public/fonts/`: self-hosted Bricolage Grotesque and Public Sans (SIL OFL 1.1)
 
-## Deploy
+## Deployment
 
-Push na `main` uruchamia `.github/workflows/deployAtempt.yml` (lint, check, build, GitHub Pages).
-Workflow przebudowuje też stronę 1. dnia każdego miesiąca, żeby staż i czas trwania stanowisk były aktualne.
+Pushing to `main` runs `.github/workflows/deployAtempt.yml` (lint, type check, build, GitHub Pages).
+The workflow also rebuilds the site on the 1st of every month so years of experience and role durations stay current.
