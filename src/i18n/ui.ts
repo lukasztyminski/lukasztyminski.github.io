@@ -65,8 +65,6 @@ const pl = {
     ab: "Inżynieria oprogramowania",
     certT: "Certyfikat",
     cert: "76/100, poziom C2 Proficient",
-    techT: "Zawód",
-    tech: "Technik informatyk",
   },
   contact: {
     h: "Masz projekt? Porozmawiajmy.",
@@ -137,8 +135,6 @@ const en: Dict = {
     ab: "Computer Software Engineering",
     certT: "Certificate",
     cert: "76/100, C2 Proficient",
-    techT: "Vocational title",
-    tech: "IT Technician (technik informatyk)",
   },
   contact: {
     h: "Got a project? Let’s talk.",
